@@ -5,9 +5,8 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings, enforce_safety
 from app.db import Base, engine
-from app.routers import analysis, dashboard, health, market, watchlist
+from app.routers import analysis, dashboard, health, market, strategies, watchlist
 from app.seed import seed_instruments
-
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -16,8 +15,7 @@ async def lifespan(app: FastAPI):
     seed_instruments()
     yield
 
-
-app = FastAPI(title="TradePilot AI API", version="0.2.0", lifespan=lifespan)
+app = FastAPI(title="TradePilot AI API", version="0.3.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -31,8 +29,8 @@ app.include_router(market.router)
 app.include_router(dashboard.router)
 app.include_router(analysis.router)
 app.include_router(watchlist.router)
-
+app.include_router(strategies.router)
 
 @app.get("/")
 def root():
-    return {"name": "TradePilot AI", "phase": 2, "docs": "/docs"}
+    return {"name": "TradePilot AI", "phase": 3, "docs": "/docs"}

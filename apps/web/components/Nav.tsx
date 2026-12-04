@@ -4,6 +4,7 @@ const links = [
   { href: "/", label: "Dashboard" },
   { href: "/markets", label: "Markets" },
   { href: "/analysis/RELIANCE.NS", label: "Stock Analysis" },
+  { href: "/strategy-lab", label: "Strategy Lab" },
 ];
 
 export default function Nav() {
