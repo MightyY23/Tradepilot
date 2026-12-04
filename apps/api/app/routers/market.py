@@ -21,4 +21,4 @@ def quotes(db: Session = Depends(get_db)):
         db.add(MarketPrice(symbol=q.symbol, price=q.price, change_pct=q.change_pct,
                            status=q.status, source=q.source))
     db.commit()
-    return [q.to_dict() for q in data]
+    return [q.dict() for q in data]

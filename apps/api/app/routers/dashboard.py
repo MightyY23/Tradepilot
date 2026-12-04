@@ -16,7 +16,7 @@ def dashboard(db: Session = Depends(get_db)):
 
     def card(symbol):
         q = qmap.get(symbol)
-        return q.to_dict() if q else None
+        return q.dict() if q else None
 
     advancers = sum(1 for q in quotes if q.change_pct > 0)
     decliners = sum(1 for q in quotes if q.change_pct < 0)
@@ -28,7 +28,7 @@ def dashboard(db: Session = Depends(get_db)):
             "banknifty": card("^NSEBANK"),
         },
         "breadth": {"advancers": advancers, "decliners": decliners},
-        "watchlist": [q.to_dict() for q in quotes],
+        "watchlist": [q.dict() for q in quotes],
         "portfolio": {
             "equity": 1000000.0,
             "cash": 1000000.0,
